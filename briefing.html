@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 브리핑</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>
+const DATA = {
+  date: "12월 12일 (토)",
+  title: "오늘의 브리핑",
+  briefing: [
+    { label: "할 일", text: "10건 중 2건 완료, 8건 남음 (일기·독서·필사 등)" },
+    { label: "메일", text: "확인할 메일 3건 · 아시아나 사후적립 12/16 18시 마감" },
+    { label: "도서관", text: "'파도 수영 교실' 반납 완료 · 동작구 9권 12/18 마감 · 서초 북페이백 6권 12/24 마감" }
+  ],
+  weather: {
+    place: "서울 · 12월 13일 (일)",
+    sky: "종일 흐림 · 낮 강수 0%, 밤늦게 이슬비 35%",
+    low: 1,
+    high: 8,
+    note: "패딩이나 두꺼운 코트에 겹쳐 입기, 밤 외출 땐 작은 우산"
+  },
+  schedule: [
+    { label: "월 12/14", text: "수아 현재어학원 영작노트 제출 (10과 Final·2과 First)" },
+    { label: "화 12/15", text: "삼일수영장 등록 09:00 · 아이돌봄 변경 마감 15:00" },
+    { label: "수 12/16", text: "아시아나 사후적립 마감 18:00" }
+  ],
+  stocks: [
+    { name: "삼성전자", price: "175,900", change: -5.89 },
+    { name: "SK하이닉스", price: "1,165,000", change: -8.12 },
+    { name: "CJ ENM", price: "46,200", change: -4.25 },
+    { name: "CJ", price: "133,500", change: -3.05 }
+  ],
+  stockNote: "12/11 종가 · 코스피 5,064.32 (-5.36%) 급락 마감",
+  news: [
+    "조희대 대법원장 탄핵소추 가결, 주말 도심 찬반 집회 확산",
+    "풀무원 고객 57만명 개인정보 유출, 공동현관 비밀번호 포함",
+    "넷플릭스, 약 5조원에 미국 월드컵 중계권 확보"
+  ],
+  ai: [
+    { title: "OpenAI, GPT-6.3 Astra 공개 (12/11)", text: "영상·음성을 직접 이해하는 고난도 분석·코딩·리서치 모델. 라이브 방송 영상 분석과 콘텐츠 기획 자동화에 쓸 여지가 커졌어.", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
+    { title: "구글, 나노 바나나 3 출시 (12/8)", text: "이미지 속 개별 물체 편집, 배경 투명화, 레이어 분리 강화. 상품 사진·숏폼 소재를 부분 수정하기 좋아졌어.", url: "https://blog.google/intl/ko-kr/company-news/technology/nano-banana-3-kr/" },
+    { title: "구글, Gemini 업무 에이전트 확대 (12/9)", text: "Gmail·Docs·Sheets에서 여러 단계 업무 처리와 특화 에이전트 minis 활용 확대. 기업용 기능 중심.", url: "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" }
+  ],
+  foot: "브리핑·날씨: 피클 확인 · AI 소식 하루 3개: 지피티 리서치 (국내 배포·무료 한도 미확인) · 주식·뉴스·일정: 뮤즈 보강 · 코드: 듀엣 초안"
+};
+</script>
+<style>
+:root{--bg:#F7F6F2;--card:#FFFFFF;--text:#272822;--sub:#716F67;--line:#E5E1D8;--point:#4F6B5A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--text);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:2px 2px 12px}
+h1{font-size:17px;font-weight:800;letter-spacing:-0.025em;line-height:1}
+.date{font-size:11px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+h2{font-size:15px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+h2::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--point)}
+.row{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .k{flex:0 0 42px;font-size:11px;color:var(--sub);padding-top:1px}
+.row .v{flex:1}
+.wx{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wx .temp{font-size:20px;font-weight:800;white-space:nowrap}
+.wx .temp .lo{color:var(--sub);font-weight:600}
+.wx .place{font-size:11px;color:var(--sub)}
+.wx-note{font-size:11px;color:var(--sub);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.news{padding:7px 0;border-top:1px solid var(--line)}
+.news:first-of-type{border-top:0}
+.news a{color:var(--text);font-weight:700;text-decoration:none}
+.news .d{color:var(--sub);margin-top:1px}
+.stock{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.stock:first-of-type{border-top:0}
+.stock .p{font-weight:700;white-space:nowrap}
+.stock .c{font-size:11px;white-space:nowrap;margin-left:8px}
+.down{color:#3B5BDB}.up{color:#D64545}
+.foot{font-size:11px;color:var(--sub);padding:2px}
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><span class="date" id="date"></span></header>
+<section class="card"><h2>오늘의 브리핑</h2><div id="briefing"></div></section>
+<section class="card"><h2>다가오는 일정</h2><div id="schedule"></div></section>
+<section class="card"><h2>내일 날씨</h2><div id="weather"></div></section>
+<section class="card"><h2>주식</h2><div id="stocks"></div><div class="wx-note" id="stockNote"></div></section>
+<section class="card"><h2>주요 뉴스</h2><div id="news"></div></section>
+<section class="card"><h2>AI 소식</h2><div id="ai"></div></section>
+<p class="foot" id="foot"></p>
+<script>
+(function(){
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const $=id=>document.getElementById(id);
+  $("title").textContent=DATA.title; $("date").textContent=DATA.date; document.title=DATA.title;
+  $("briefing").innerHTML=DATA.briefing.map(b=>`<div class="row"><span class="k">${esc(b.label)}</span><span class="v">${esc(b.text)}</span></div>`).join("");
+  $("schedule").innerHTML=DATA.schedule.map(b=>`<div class="row"><span class="k">${esc(b.label)}</span><span class="v">${esc(b.text)}</span></div>`).join("");
+  $("stocks").innerHTML=DATA.stocks.map(s=>`<div class="stock"><span>${esc(s.name)}</span><span><span class="p">${esc(s.price)}</span><span class="c ${s.change<0?"down":"up"}">${s.change<0?"▼":"▲"} ${Math.abs(s.change).toFixed(2)}%</span></span></div>`).join("");
+  $("stockNote").textContent=DATA.stockNote;
+  $("news").innerHTML=DATA.news.map(n=>`<div class="news">${esc(n)}</div>`).join("");
+  const w=DATA.weather;
+  $("weather").innerHTML=`<div class="wx"><div><div>${esc(w.sky)}</div><div class="place">${esc(w.place)}</div></div><div class="temp"><span class="lo">${esc(w.low)}°</span> / ${esc(w.high)}°</div></div><div class="wx-note">${esc(w.note)}</div>`;
+  $("ai").innerHTML=DATA.ai.map(n=>`<div class="news"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="d">${esc(n.text)}</div></div>`).join("");
+  $("foot").textContent=DATA.foot;
+})();
+</script>
+</body>
+</html>
