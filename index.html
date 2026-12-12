@@ -113,7 +113,7 @@
 
 <header id="topbar" style="display:none">
   <h1>AI 비서실</h1>
-  <span class="members">뮤즈 · 피클 · 지피티 · 클로드코드</span>
+  <span class="members">뮤즈 · 피클 · 지피티 · 듀엣</span>
   <button id="logout" type="button">로그아웃</button>
 </header>
 
@@ -134,14 +134,14 @@ const AGENTS = {
   muse:       { name: "뮤즈",     initial: "뮤", bubble: "#EDE7F6", avatar: "#7956A0" },
   pickle:     { name: "피클",     initial: "피", bubble: "#DFF2EA", avatar: "#487A68" },
   gpt:        { name: "지피티",   initial: "지", bubble: "#E3EDF1", avatar: "#547C91" },
-  claudecode: { name: "클로드코드", initial: "클", bubble: "#F7E8DC", avatar: "#B96332" },
+  claudecode: { name: "듀엣", initial: "듀", bubble: "#F7E8DC", avatar: "#B96332" },
 };
 const TARGETS = [
   { value: null, label: "전체 (뮤즈가 분배)" },
   { value: "muse", label: "뮤즈" },
   { value: "pickle", label: "피클" },
   { value: "gpt", label: "지피티" },
-  { value: "claudecode", label: "클로드코드" },
+  { value: "claudecode", label: "듀엣" },
 ];
 
 let token = sessionStorage.getItem("aiOfficeSession") || "";
