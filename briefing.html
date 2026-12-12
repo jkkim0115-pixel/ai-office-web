@@ -9,11 +9,7 @@
 const DATA = {
   date: "12월 12일 (토)",
   title: "오늘의 브리핑",
-  briefing: [
-    { label: "할 일", text: "10건 중 2건 완료, 8건 남음 (일기·독서·필사·숭실대 일정정리 등)" },
-    { label: "메일", text: "오늘 새 메일은 로그인 알림·Anthropic 영수증 중심, 긴급 조치 메일 확인 안 됨" },
-    { label: "마감", text: "수아 현재어학원 영작노트 12/14 제출 · 아이돌봄 이용 변경 12/15 15:00 마감" }
-  ],
+  headline: "코스피 5% 급락한 금요일 뒤, 흐린 일요일. 월요일 수아 영작노트만 챙기면 돼.",
   weather: {
     place: "서울 · 12월 13일 (일)",
     sky: "종일 흐림 · 낮 강수 0%, 밤 강수 20%",
@@ -32,7 +28,7 @@ const DATA = {
     { name: "CJ ENM", price: "46,200", change: -4.25 },
     { name: "CJ", price: "133,500", change: -3.05 }
   ],
-  stockNote: "12/11(금) 종가 (토요일 휴장) · 코스피 5,064.32 (-5.36%) 급락 마감",
+  stockNote: "12/11(금) 종가 · 코스피 5,064.32 (-5.36%) · 원/달러 1,327.7원 (+6.5원)",
   news: [
     "헌재, 조희대 대법원장 탄핵심판 신속 심리 예고…주말 곳곳 찬반 집회",
     "풀무원, 공동현관 비밀번호 포함 고객 57만명 개인정보 유출",
@@ -76,23 +72,24 @@ h2::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--p
 .stock .c{font-size:11px;white-space:nowrap;margin-left:8px}
 .down{color:#3B5BDB}.up{color:#D64545}
 .foot{font-size:11px;color:var(--sub);padding:2px}
+.headline{font-size:15px;font-weight:700;line-height:1.45;padding:2px 2px 12px}
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><span class="date" id="date"></span></header>
-<section class="card"><h2>오늘의 브리핑</h2><div id="briefing"></div></section>
-<section class="card"><h2>다가오는 일정</h2><div id="schedule"></div></section>
-<section class="card"><h2>내일 날씨</h2><div id="weather"></div></section>
-<section class="card"><h2>주식</h2><div id="stocks"></div><div class="wx-note" id="stockNote"></div></section>
+<p class="headline" id="headline"></p>
 <section class="card"><h2>주요 뉴스</h2><div id="news"></div></section>
 <section class="card"><h2>AI 소식</h2><div id="ai"></div></section>
+<section class="card"><h2>내일 날씨</h2><div id="weather"></div></section>
+<section class="card"><h2>주식·환율</h2><div id="stocks"></div><div class="wx-note" id="stockNote"></div></section>
+<section class="card"><h2>다가오는 일정·마감</h2><div id="schedule"></div></section>
 <p class="foot" id="foot"></p>
 <script>
 (function(){
   const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const $=id=>document.getElementById(id);
   $("title").textContent=DATA.title; $("date").textContent=DATA.date; document.title=DATA.title;
-  $("briefing").innerHTML=DATA.briefing.map(b=>`<div class="row"><span class="k">${esc(b.label)}</span><span class="v">${esc(b.text)}</span></div>`).join("");
+  $("headline").textContent=DATA.headline;
   $("schedule").innerHTML=DATA.schedule.map(b=>`<div class="row"><span class="k">${esc(b.label)}</span><span class="v">${esc(b.text)}</span></div>`).join("");
   $("stocks").innerHTML=DATA.stocks.map(s=>`<div class="stock"><span>${esc(s.name)}</span><span><span class="p">${esc(s.price)}</span><span class="c ${s.change<0?"down":"up"}">${s.change<0?"▼":"▲"} ${Math.abs(s.change).toFixed(2)}%</span></span></div>`).join("");
   $("stockNote").textContent=DATA.stockNote;
