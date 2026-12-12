@@ -10,21 +10,21 @@ const DATA = {
   date: "12월 12일 (토)",
   title: "오늘의 브리핑",
   briefing: [
-    { label: "할 일", text: "10건 중 2건 완료, 8건 남음 (일기·독서·필사 등)" },
-    { label: "메일", text: "확인할 메일 3건 · 아시아나 사후적립 12/16 18시 마감" },
-    { label: "도서관", text: "'파도 수영 교실' 반납 완료 · 동작구 9권 12/18 마감 · 서초 북페이백 6권 12/24 마감" }
+    { label: "할 일", text: "10건 중 2건 완료, 8건 남음 (일기·독서·필사·숭실대 일정정리 등)" },
+    { label: "메일", text: "오늘 새 메일은 로그인 알림·Anthropic 영수증 중심, 긴급 조치 메일 확인 안 됨" },
+    { label: "마감", text: "수아 현재어학원 영작노트 12/14 제출 · 아이돌봄 이용 변경 12/15 15:00 마감" }
   ],
   weather: {
     place: "서울 · 12월 13일 (일)",
-    sky: "종일 흐림 · 낮 강수 0%, 밤늦게 이슬비 35%",
-    low: 1,
+    sky: "종일 흐림 · 낮 강수 0%, 밤 강수 20%",
+    low: 0,
     high: 8,
-    note: "패딩이나 두꺼운 코트에 겹쳐 입기, 밤 외출 땐 작은 우산"
+    note: "패딩이나 두꺼운 코트에 겹쳐 입기, 아침 체감온도는 더 낮아"
   },
   schedule: [
-    { label: "월 12/14", text: "수아 현재어학원 영작노트 제출 (10과 Final·2과 First)" },
-    { label: "화 12/15", text: "삼일수영장 등록 09:00 · 아이돌봄 변경 마감 15:00" },
-    { label: "수 12/16", text: "아시아나 사후적립 마감 18:00" }
+    { label: "일 12/13", text: "수아 기파랑 09:00 · 한생연 보강 13:00 / 진경 [MLC] 아디다스언더웨어 20:00" },
+    { label: "월 12/14", text: "진경 담당주간회의 09:00 · 제작담당회의 16:00 / 수아 피아노 14:00 · 현재어학원 15:30, 영작노트 제출" },
+    { label: "화 12/15", text: "진경 영업전략회의 08:30 · 삼일수영장 등록 09:00 · 아이돌봄 변경 마감 15:00 / 수아 생각하는황소 15:00" }
   ],
   stocks: [
     { name: "삼성전자", price: "175,900", change: -5.89 },
@@ -32,18 +32,18 @@ const DATA = {
     { name: "CJ ENM", price: "46,200", change: -4.25 },
     { name: "CJ", price: "133,500", change: -3.05 }
   ],
-  stockNote: "12/11 종가 · 코스피 5,064.32 (-5.36%) 급락 마감",
+  stockNote: "12/11(금) 종가 (토요일 휴장) · 코스피 5,064.32 (-5.36%) 급락 마감",
   news: [
-    "조희대 대법원장 탄핵소추 가결, 주말 도심 찬반 집회 확산",
-    "풀무원 고객 57만명 개인정보 유출, 공동현관 비밀번호 포함",
+    "헌재, 조희대 대법원장 탄핵심판 신속 심리 예고…주말 곳곳 찬반 집회",
+    "풀무원, 공동현관 비밀번호 포함 고객 57만명 개인정보 유출",
     "넷플릭스, 약 5조원에 미국 월드컵 중계권 확보"
   ],
   ai: [
-    { title: "OpenAI, GPT-6.3 Astra 공개 (12/11)", text: "영상·음성을 직접 이해하는 고난도 분석·코딩·리서치 모델. 라이브 방송 영상 분석과 콘텐츠 기획 자동화에 쓸 여지가 커졌어.", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
-    { title: "구글, 나노 바나나 3 출시 (12/8)", text: "이미지 속 개별 물체 편집, 배경 투명화, 레이어 분리 강화. 상품 사진·숏폼 소재를 부분 수정하기 좋아졌어.", url: "https://blog.google/intl/ko-kr/company-news/technology/nano-banana-3-kr/" },
-    { title: "구글, Gemini 업무 에이전트 확대 (12/9)", text: "Gmail·Docs·Sheets에서 여러 단계 업무 처리와 특화 에이전트 minis 활용 확대. 기업용 기능 중심.", url: "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" }
+    { title: "웬디미디어·삼성전자 AI LIVE, 광고대상 금상 2관왕 (12/11)", text: "AI 쇼호스트·챗봇으로 24시간 방송한 프로젝트가 수상. 제작비·시간 절감 수치가 라이브커머스 운영안의 근거가 돼.", url: "https://www.hankyung.com/article/202612114531O" },
+    { title: "클립스스튜디오, AI 마케팅 스튜디오 ‘MONOV’ 출시 (12/11)", text: "제품 사진 한 장으로 광고 이미지와 릴스용 숏폼 영상을 만드는 푸드·뷰티 템플릿 서비스.", url: "https://www.edaily.co.kr/News/Read?newsId=02745366645677536&mediaCodeNo=257" },
+    { title: "인스타그램 Edits, 클라우드 저장·유료 Plus 확대 (12/11)", text: "무료 10GB, Plus(월 $4.99) 200GB와 AI 전환 등 한도 확대. 같은 OS 폰끼리 이어서 편집 가능, 데스크톱은 준비 중.", url: "https://petapixel.com/2026/12/11/instagram-expands-its-video-editing-app-offering-free-cloud-storage/" }
   ],
-  foot: "브리핑·날씨: 피클 확인 · AI 소식 하루 3개: 지피티 리서치 (국내 배포·무료 한도 미확인) · 주식·뉴스·일정: 뮤즈 보강 · 코드: 듀엣 초안"
+  foot: "출처: Google Calendar·Tasks·Gmail, weather.com, Finnhub·뉴스1, 연합뉴스·뉴시스, 한국경제·이데일리·PetaPixel · 확인 2026-12-12 20:38 KST"
 };
 </script>
 <style>
