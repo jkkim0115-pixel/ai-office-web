@@ -3,5 +3,5 @@ window.AI_OFFICE_CONFIG = {
   // Render에 올린 릴레이 주소 (끝에 / 없이)
   relayUrl: "https://ai-office-relay.onrender.com",
   // Google OAuth 웹 클라이언트 ID (공개 값)
-  googleClientId: "여기에-클라이언트-ID.apps.googleusercontent.com",
+  googleClientId: "719625062847-nuefqlk4g45qm0rmausr99aitl812b9e.apps.googleusercontent.com",
 };
